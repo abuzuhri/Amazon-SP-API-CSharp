@@ -25,7 +25,7 @@ namespace Tests
 
             var row = ParseSingleRow(content);
 
-            Assert.That(row.Sku, Is.EqualTo("SKU-1"));
+            Assert.That(row.SellerSku, Is.EqualTo("SKU-1"));
             Assert.That(row.AfnFcTransferQuantity, Is.EqualTo(7));
             Assert.That(row.AfnOnhandBuyableQuantity, Is.EqualTo(42));
             Assert.That(row.Store, Is.EqualTo("Amazon.com"));
@@ -40,7 +40,7 @@ namespace Tests
 
             var row = ParseSingleRow(content);
 
-            Assert.That(row.Sku, Is.EqualTo("SKU-1"));
+            Assert.That(row.SellerSku, Is.EqualTo("SKU-1"));
             Assert.That(row.AfnFcTransferQuantity, Is.Null);
             Assert.That(row.AfnOnhandBuyableQuantity, Is.Null);
             Assert.That(row.Store, Is.Null);
@@ -55,7 +55,7 @@ namespace Tests
 
             var row = ParseSingleRow(content);
 
-            Assert.That(row.Sku, Is.EqualTo("SKU-1"));
+            Assert.That(row.SellerSku, Is.EqualTo("SKU-1"));
             Assert.That(row.AfnFcTransferQuantity, Is.Null);
             Assert.That(row.AfnOnhandBuyableQuantity, Is.Null);
             Assert.That(row.Store, Is.Null.Or.Empty);
