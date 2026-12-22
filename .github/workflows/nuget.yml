@@ -13,6 +13,9 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
 
     steps:
     - name: Checkout
@@ -36,8 +39,14 @@ jobs:
       run: |
         dotnet pack ./Source/FikaAmazonAPI/FikaAmazonAPI.csproj  --configuration Release
 
+    - name: NuGet login (Trusted Publishing)
+      id: login
+      uses: NuGet/login@v1
+      with:
+        user: ${{ vars.NUGET_USER || 'abuzuhri' }}
+
     - name: PushNuget
-      run: dotnet nuget push "**/*.nupkg" --source https://api.nuget.org/v3/index.json --api-key ${{ secrets.NUGET_TOKEN }} --skip-duplicate
+      run: dotnet nuget push "**/*.nupkg" --source https://api.nuget.org/v3/index.json --api-key ${{ steps.login.outputs.NUGET_API_KEY }} --skip-duplicate
   
     - name: Get tag
       id: tag
@@ -55,7 +64,3 @@ jobs:
           body: TODO
           draft: false
           prerelease: false
-          
-        
-        
-            
