@@ -167,6 +167,12 @@ namespace FikaAmazonAPI.ConstructFeed
             }
         }
 
+        // Backward-compatible overload: marketplace_id is omitted from JSON when null.
+        public void AddMerchantShippingGroupMessage(IList<MerchantShippingGroupMessage> messages)
+        {
+            AddMerchantShippingGroupMessage(messages, null);
+        }
+
         public void AddMerchantShippingGroupMessage(IList<MerchantShippingGroupMessage> messages, string marketplaceId)
         {
             int index = jsonMessagesData.messages.Count;
@@ -250,3 +256,4 @@ namespace FikaAmazonAPI.ConstructFeed
         }
     }
 }
+
