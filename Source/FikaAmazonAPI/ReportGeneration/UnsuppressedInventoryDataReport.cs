@@ -53,6 +53,9 @@ namespace FikaAmazonAPI.ReportGeneration
         public int? AfnResearchingQuantity { get; set; }
         public int? AfnReservedFutureSupply { get; set; }
         public int? AfnFutureSupplyBuyable { get; set; }
+        public int? AfnFcTransferQuantity { get; set; }
+        public int? AfnOnhandBuyableQuantity { get; set; }
+        public string Store { get; set; }
         public string refNumber { get; set; }
         public static UnsuppressedInventoryDataRow FromRow(TableRow rowData, string refNumber)
         {
@@ -78,9 +81,13 @@ namespace FikaAmazonAPI.ReportGeneration
             row.AfnResearchingQuantity = rowData.GetInt32("afn-researching-quantity");
             row.AfnReservedFutureSupply = rowData.GetInt32("afn-reserved-future-supply");
             row.AfnFutureSupplyBuyable = rowData.GetInt32("afn-future-supply-buyable");
+            row.AfnFcTransferQuantity = rowData.GetInt32Nullable("afn-fc-transfer-quantity");
+            row.AfnOnhandBuyableQuantity = rowData.GetInt32Nullable("afn-onhand-buyable-quantity");
+            row.Store = rowData.GetString("store");
             row.refNumber = refNumber;
 
             return row;
         }
     }
 }
+

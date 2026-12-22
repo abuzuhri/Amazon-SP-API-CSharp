@@ -10,9 +10,9 @@
     <!-- Annotations-only: lets the codebase use ? on reference types (ILoggerFactory?, CultureInfo?, ...)
          without turning on full nullable flow analysis, which this codebase was not written for. -->
     <Nullable>annotations</Nullable>
-    <Version>1.9.35</Version>
-    <AssemblyVersion>1.9.35</AssemblyVersion>
-    <FileVersion>1.9.35</FileVersion>
+    <Version>1.9.36</Version>
+    <AssemblyVersion>1.9.36</AssemblyVersion>
+    <FileVersion>1.9.36</FileVersion>
     <PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
     <PackageProjectUrl>https://github.com/abuzuhri/Amazon-SP-API-CSharp</PackageProjectUrl>
     <RepositoryUrl>https://github.com/abuzuhri/Amazon-SP-API-CSharp</RepositoryUrl>
@@ -61,3 +61,4 @@
         <None Include="..\..\README.md" Pack="true" PackagePath="\" />
     </ItemGroup>
 </Project>
+
