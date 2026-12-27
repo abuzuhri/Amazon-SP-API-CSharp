@@ -36,6 +36,8 @@ namespace FikaAmazonAPI.AmazonSpApiSDK.Models.OrdersV20260101
         /// <param name="cancellation">The cancellation information of the order item.</param>
         /// <param name="fulfillment">Information about how the order item should be processed, packed, and shipped to the customer.</param>
         /// <param name="tax">Tax information associated with this specific order item.</param>
+        /// <param name="tradeIns">Items that the customer traded in toward the purchase of this order item. Only present for orders in the Amazon Autos program.</param>
+        /// <param name="paymentApplication">The customer's payment application for this order item. Only present for orders in the Amazon Autos program.</param>
         public OrderItem(string orderItemId,
                          int quantityOrdered,
                          Measurement measurement,
@@ -46,7 +48,9 @@ namespace FikaAmazonAPI.AmazonSpApiSDK.Models.OrdersV20260101
                          Promotion promotion,
                          Cancellation cancellation,
                          OrderItemFulfillment fulfillment,
-                         OrderItemTax tax)
+                         OrderItemTax tax,
+                         List<TradeIn> tradeIns = null,
+                         PaymentApplication paymentApplication = null)
         {
             this.OrderItemId = orderItemId;
             this.QuantityOrdered = quantityOrdered;
@@ -59,6 +63,8 @@ namespace FikaAmazonAPI.AmazonSpApiSDK.Models.OrdersV20260101
             this.Cancellation = cancellation;
             this.Fulfillment = fulfillment;
             this.Tax = tax;
+            this.TradeIns = tradeIns;
+            this.PaymentApplication = paymentApplication;
         }
 
         /// <summary>
@@ -139,6 +145,20 @@ namespace FikaAmazonAPI.AmazonSpApiSDK.Models.OrdersV20260101
         [DataMember(Name = "tax", EmitDefaultValue = false)]
         public OrderItemTax Tax { get; set; }
 
+        /// <summary>
+        /// Items that the customer traded in toward the purchase of this order item. Only present for orders in the Amazon Autos program, where the list is empty if the customer didn't trade anything in. For orders outside of Amazon Autos, this property isn't returned.
+        /// </summary>
+        /// <value>Items that the customer traded in toward the purchase of this order item. Only present for orders in the Amazon Autos program.</value>
+        [DataMember(Name = "tradeIns", EmitDefaultValue = false)]
+        public List<TradeIn> TradeIns { get; set; }
+
+        /// <summary>
+        /// The customer's payment application for this order item, including how they want to pay and information about each applicant. This object is returned for all payment types, including CASH, on orders in the Amazon Autos program.
+        /// </summary>
+        /// <value>The customer's payment application for this order item. Only present for orders in the Amazon Autos program.</value>
+        [DataMember(Name = "paymentApplication", EmitDefaultValue = false)]
+        public PaymentApplication PaymentApplication { get; set; }
+
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -159,6 +179,8 @@ namespace FikaAmazonAPI.AmazonSpApiSDK.Models.OrdersV20260101
             sb.Append("  Cancellation: ").Append(Cancellation).Append("\n");
             sb.Append("  Fulfillment: ").Append(Fulfillment).Append("\n");
             sb.Append("  Tax: ").Append(Tax).Append("\n");
+            sb.Append("  TradeIns: ").Append(TradeIns).Append("\n");
+            sb.Append("  PaymentApplication: ").Append(PaymentApplication).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -247,6 +269,16 @@ namespace FikaAmazonAPI.AmazonSpApiSDK.Models.OrdersV20260101
                     this.Tax == input.Tax ||
                     (this.Tax != null &&
                     this.Tax.Equals(input.Tax))
+                ) &&
+                (
+                    this.TradeIns == input.TradeIns ||
+                    (this.TradeIns != null &&
+                    this.TradeIns.SequenceEqual(input.TradeIns))
+                ) &&
+                (
+                    this.PaymentApplication == input.PaymentApplication ||
+                    (this.PaymentApplication != null &&
+                    this.PaymentApplication.Equals(input.PaymentApplication))
                 );
         }
 
@@ -281,6 +313,10 @@ namespace FikaAmazonAPI.AmazonSpApiSDK.Models.OrdersV20260101
                     hashCode = hashCode * 59 + this.Fulfillment.GetHashCode();
                 if (this.Tax != null)
                     hashCode = hashCode * 59 + this.Tax.GetHashCode();
+                if (this.TradeIns != null)
+                    hashCode = hashCode * 59 + this.TradeIns.GetHashCode();
+                if (this.PaymentApplication != null)
+                    hashCode = hashCode * 59 + this.PaymentApplication.GetHashCode();
                 return hashCode;
             }
         }

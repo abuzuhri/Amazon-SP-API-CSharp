@@ -11,6 +11,7 @@
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.ComponentModel.DataAnnotations;
 using System.Runtime.Serialization;
 using System.Text;
@@ -26,7 +27,7 @@ namespace FikaAmazonAPI.AmazonSpApiSDK.Models.Finances.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="Context" /> class.
         /// </summary>
-        /// <param name="storeName">Store name related to transaction..</param>
+        /// <param name="storeName">Store name related to transaction. BusinessContext values include AMAZON_HAUL and AMAZON_FBA_FROM_ORIGIN..</param>
         /// <param name="orderType">Order type of the transaction..</param>
         /// <param name="channel">Channel details of related transaction..</param>
         /// <param name="asin">Amazon Standard Identification Number (ASIN) of the item..</param>
@@ -41,7 +42,7 @@ namespace FikaAmazonAPI.AmazonSpApiSDK.Models.Finances.Model
         /// <param name="maturityDate">The release date of the transaction..</param>
         /// <param name="startTime">Start time of the transaction..</param>
         /// <param name="endTime">End time of the transaction..</param>
-        public Context(string storeName = default(string), string orderType = default(string), string channel = default(string), string asin = default(string), string sku = default(string), int? quantityShipped = default(int?), string fulfillmentNetwork = default(string), string paymentType = default(string), string paymentMethod = default(string), string paymentReference = default(string), DateTime? paymentDate = default(DateTime?), string deferralReason = default(string), DateTime? maturityDate = default(DateTime?), DateTime? startTime = default(DateTime?), DateTime? endTime = default(DateTime?))
+        public Context(string storeName = default(string), string orderType = default(string), string channel = default(string), string asin = default(string), string sku = default(string), int? quantityShipped = default(int?), string fulfillmentNetwork = default(string), string paymentType = default(string), string paymentMethod = default(string), string paymentReference = default(string), DateTime? paymentDate = default(DateTime?), string deferralReason = default(string), DateTime? maturityDate = default(DateTime?), DateTime? startTime = default(DateTime?), DateTime? endTime = default(DateTime?), string contextType = default(string), string sellerStoreName = default(string), string providerId = default(string), List<Payment> payments = default(List<Payment>), List<Promotion> promotions = default(List<Promotion>), string adjustmentId = default(string), string claimId = default(string), string reasonCode = default(string), string reasonDescription = default(string), string sellerOrderId = default(string))
         {
             this.StoreName = storeName;
             this.OrderType = orderType;
@@ -58,12 +59,22 @@ namespace FikaAmazonAPI.AmazonSpApiSDK.Models.Finances.Model
             this.MaturityDate = maturityDate;
             this.StartTime = startTime;
             this.EndTime = endTime;
+            this.ContextType = contextType;
+            this.SellerStoreName = sellerStoreName;
+            this.ProviderId = providerId;
+            this.Payments = payments;
+            this.Promotions = promotions;
+            this.AdjustmentId = adjustmentId;
+            this.ClaimId = claimId;
+            this.ReasonCode = reasonCode;
+            this.ReasonDescription = reasonDescription;
+            this.SellerOrderId = sellerOrderId;
         }
         
         /// <summary>
-        /// Store name related to transaction.
+        /// Store name related to transaction. BusinessContext values include AMAZON_HAUL and AMAZON_FBA_FROM_ORIGIN.
         /// </summary>
-        /// <value>Store name related to transaction.</value>
+        /// <value>Store name related to transaction. BusinessContext values include AMAZON_HAUL and AMAZON_FBA_FROM_ORIGIN.</value>
         [DataMember(Name="storeName", EmitDefaultValue=false)]
         public string StoreName { get; set; }
 
@@ -166,6 +177,76 @@ namespace FikaAmazonAPI.AmazonSpApiSDK.Models.Finances.Model
         public DateTime? EndTime { get; set; }
 
         /// <summary>
+        /// The type of context.
+        /// </summary>
+        /// <value>The type of context.</value>
+        [DataMember(Name="contextType", EmitDefaultValue=false)]
+        public string ContextType { get; set; }
+
+        /// <summary>
+        /// The seller's store name where the payment event occurred.
+        /// </summary>
+        /// <value>The seller's store name where the payment event occurred.</value>
+        [DataMember(Name="sellerStoreName", EmitDefaultValue=false)]
+        public string SellerStoreName { get; set; }
+
+        /// <summary>
+        /// The Amazon-defined identifier of the solution provider.
+        /// </summary>
+        /// <value>The Amazon-defined identifier of the solution provider.</value>
+        [DataMember(Name="providerId", EmitDefaultValue=false)]
+        public string ProviderId { get; set; }
+
+        /// <summary>
+        /// The payment instruments that were charged for the transaction.
+        /// </summary>
+        /// <value>The payment instruments that were charged for the transaction.</value>
+        [DataMember(Name="payments", EmitDefaultValue=false)]
+        public List<Payment> Payments { get; set; }
+
+        /// <summary>
+        /// The promotions that are applied, with their details.
+        /// </summary>
+        /// <value>The promotions that are applied, with their details.</value>
+        [DataMember(Name="promotions", EmitDefaultValue=false)]
+        public List<Promotion> Promotions { get; set; }
+
+        /// <summary>
+        /// The identifier of the adjustment or reimbursement.
+        /// </summary>
+        /// <value>The identifier of the adjustment or reimbursement.</value>
+        [DataMember(Name="adjustmentId", EmitDefaultValue=false)]
+        public string AdjustmentId { get; set; }
+
+        /// <summary>
+        /// The identifier of the claim that led to the reimbursement.
+        /// </summary>
+        /// <value>The identifier of the claim that led to the reimbursement.</value>
+        [DataMember(Name="claimId", EmitDefaultValue=false)]
+        public string ClaimId { get; set; }
+
+        /// <summary>
+        /// The reason code for the adjustment.
+        /// </summary>
+        /// <value>The reason code for the adjustment.</value>
+        [DataMember(Name="reasonCode", EmitDefaultValue=false)]
+        public string ReasonCode { get; set; }
+
+        /// <summary>
+        /// The description of the reason code.
+        /// </summary>
+        /// <value>The description of the reason code.</value>
+        [DataMember(Name="reasonDescription", EmitDefaultValue=false)]
+        public string ReasonDescription { get; set; }
+
+        /// <summary>
+        /// The order identifier that the seller assigned to the order.
+        /// </summary>
+        /// <value>The order identifier that the seller assigned to the order.</value>
+        [DataMember(Name="sellerOrderId", EmitDefaultValue=false)]
+        public string SellerOrderId { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -188,6 +269,16 @@ namespace FikaAmazonAPI.AmazonSpApiSDK.Models.Finances.Model
             sb.Append("  MaturityDate: ").Append(MaturityDate).Append("\n");
             sb.Append("  StartTime: ").Append(StartTime).Append("\n");
             sb.Append("  EndTime: ").Append(EndTime).Append("\n");
+            sb.Append("  ContextType: ").Append(ContextType).Append("\n");
+            sb.Append("  SellerStoreName: ").Append(SellerStoreName).Append("\n");
+            sb.Append("  ProviderId: ").Append(ProviderId).Append("\n");
+            sb.Append("  Payments: ").Append(Payments).Append("\n");
+            sb.Append("  Promotions: ").Append(Promotions).Append("\n");
+            sb.Append("  AdjustmentId: ").Append(AdjustmentId).Append("\n");
+            sb.Append("  ClaimId: ").Append(ClaimId).Append("\n");
+            sb.Append("  ReasonCode: ").Append(ReasonCode).Append("\n");
+            sb.Append("  ReasonDescription: ").Append(ReasonDescription).Append("\n");
+            sb.Append("  SellerOrderId: ").Append(SellerOrderId).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -296,6 +387,56 @@ namespace FikaAmazonAPI.AmazonSpApiSDK.Models.Finances.Model
                     this.EndTime == input.EndTime ||
                     (this.EndTime != null &&
                     this.EndTime.Equals(input.EndTime))
+                ) && 
+                (
+                    this.ContextType == input.ContextType ||
+                    (this.ContextType != null &&
+                    this.ContextType.Equals(input.ContextType))
+                ) && 
+                (
+                    this.SellerStoreName == input.SellerStoreName ||
+                    (this.SellerStoreName != null &&
+                    this.SellerStoreName.Equals(input.SellerStoreName))
+                ) && 
+                (
+                    this.ProviderId == input.ProviderId ||
+                    (this.ProviderId != null &&
+                    this.ProviderId.Equals(input.ProviderId))
+                ) && 
+                (
+                    this.Payments == input.Payments ||
+                    (this.Payments != null &&
+                    this.Payments.SequenceEqual(input.Payments))
+                ) && 
+                (
+                    this.Promotions == input.Promotions ||
+                    (this.Promotions != null &&
+                    this.Promotions.SequenceEqual(input.Promotions))
+                ) && 
+                (
+                    this.AdjustmentId == input.AdjustmentId ||
+                    (this.AdjustmentId != null &&
+                    this.AdjustmentId.Equals(input.AdjustmentId))
+                ) && 
+                (
+                    this.ClaimId == input.ClaimId ||
+                    (this.ClaimId != null &&
+                    this.ClaimId.Equals(input.ClaimId))
+                ) && 
+                (
+                    this.ReasonCode == input.ReasonCode ||
+                    (this.ReasonCode != null &&
+                    this.ReasonCode.Equals(input.ReasonCode))
+                ) && 
+                (
+                    this.ReasonDescription == input.ReasonDescription ||
+                    (this.ReasonDescription != null &&
+                    this.ReasonDescription.Equals(input.ReasonDescription))
+                ) && 
+                (
+                    this.SellerOrderId == input.SellerOrderId ||
+                    (this.SellerOrderId != null &&
+                    this.SellerOrderId.Equals(input.SellerOrderId))
                 );
         }
 
@@ -338,6 +479,26 @@ namespace FikaAmazonAPI.AmazonSpApiSDK.Models.Finances.Model
                     hashCode = hashCode * 59 + this.StartTime.GetHashCode();
                 if (this.EndTime != null)
                     hashCode = hashCode * 59 + this.EndTime.GetHashCode();
+                if (this.ContextType != null)
+                    hashCode = hashCode * 59 + this.ContextType.GetHashCode();
+                if (this.SellerStoreName != null)
+                    hashCode = hashCode * 59 + this.SellerStoreName.GetHashCode();
+                if (this.ProviderId != null)
+                    hashCode = hashCode * 59 + this.ProviderId.GetHashCode();
+                if (this.Payments != null)
+                    hashCode = hashCode * 59 + this.Payments.GetHashCode();
+                if (this.Promotions != null)
+                    hashCode = hashCode * 59 + this.Promotions.GetHashCode();
+                if (this.AdjustmentId != null)
+                    hashCode = hashCode * 59 + this.AdjustmentId.GetHashCode();
+                if (this.ClaimId != null)
+                    hashCode = hashCode * 59 + this.ClaimId.GetHashCode();
+                if (this.ReasonCode != null)
+                    hashCode = hashCode * 59 + this.ReasonCode.GetHashCode();
+                if (this.ReasonDescription != null)
+                    hashCode = hashCode * 59 + this.ReasonDescription.GetHashCode();
+                if (this.SellerOrderId != null)
+                    hashCode = hashCode * 59 + this.SellerOrderId.GetHashCode();
                 return hashCode;
             }
         }

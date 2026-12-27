@@ -110,6 +110,12 @@ namespace FikaAmazonAPI.AmazonSpApiSDK.Models.OrdersV20260101
         /// </summary>
         [EnumMember(Value = "DAMAGED")]
         DAMAGED = 16,
+
+        /// <summary>
+        /// Package awaiting carrier scan (added upstream 2026-11-30)
+        /// </summary>
+        [EnumMember(Value = "PENDING_CARRIER_SCAN")]
+        PENDING_CARRIER_SCAN = 17,
     }
 
 }

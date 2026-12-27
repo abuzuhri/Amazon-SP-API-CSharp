@@ -33,6 +33,17 @@ namespace FikaAmazonAPI.AmazonSpApiSDK.Models.Notifications
         [JsonProperty(PropertyName = "orderChangeTypes", NullValueHandling = NullValueHandling.Ignore)]
         public IList<string> OrderChangeTypes { get; set; }
 
+        /// <summary>
+        /// A tracking identifier you can use to customize your subscription to receive
+        /// shipment tracking milestone notifications for a specific tracking identifier.
+        /// Provide exactly one identifier field on the TrackingIdentifier (for example
+        /// its ProNumber, the PRO number assigned by the freight carrier).
+        /// </summary>
+        /// <value>The tracking identifier filter for SHIPMENT_TRACKING_MILESTONE_CHANGED subscriptions.</value>
+        [DataMember(Name = "trackingIdentifier", EmitDefaultValue = false)]
+        [JsonProperty(PropertyName = "trackingIdentifier", NullValueHandling = NullValueHandling.Ignore)]
+        public TrackingIdentifier TrackingIdentifier { get; set; }
+
 
         /// <summary>
         /// Get the string presentation of the object
@@ -45,6 +56,7 @@ namespace FikaAmazonAPI.AmazonSpApiSDK.Models.Notifications
             sb.Append("  MarketplaceIds: ").Append(MarketplaceIds).Append("\n");
             sb.Append("  EventFilterType: ").Append(EventFilterType).Append("\n");
             sb.Append("  OrderChangeTypes: ").Append(OrderChangeTypes).Append("\n");
+            sb.Append("  TrackingIdentifier: ").Append(TrackingIdentifier).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

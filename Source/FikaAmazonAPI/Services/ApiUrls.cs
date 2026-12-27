@@ -719,6 +719,7 @@ namespace FikaAmazonAPI.AmazonSpApiSDK.Services
                 get => $"{_resourceBaseUrl_V20260101}/orders";
             }
             public static string GetOrderV20260101(string orderId) => $"{_resourceBaseUrl_V20260101}/orders/{orderId}";
+            public static string CancelOrderV20260101(string orderId) => $"{_resourceBaseUrl_V20260101}/orders/{orderId}/cancellation";
             #endregion
         }
 

@@ -7,6 +7,12 @@ namespace FikaAmazonAPI.NotificationMessages
         public string NotificationLevel { get; set; }
         public string SellerId { get; set; }
         public string AmazonOrderId { get; set; }
+
+        /// <summary>
+        /// Change type of this notification: BuyerRequestedChange, DeliveryTipChange,
+        /// OrderStatusChange, or PreFulfillmentStatusChange. See
+        /// AmazonSpApiSDK.Models.Notifications.OrderChangeTypeEnum.
+        /// </summary>
         public string OrderChangeType { get; set; }
         public Orderchangetrigger OrderChangeTrigger { get; set; }
         public Summary Summary { get; set; }
@@ -22,6 +28,14 @@ namespace FikaAmazonAPI.NotificationMessages
     {
         public string MarketplaceId { get; set; }
         public string OrderStatus { get; set; }
+
+        /// <summary>
+        /// The seller action status for the order's reservation (for example
+        /// AWAITING_SELLER_ACTION, ACKNOWLEDGED, or REJECTED). Present only on
+        /// PreFulfillmentStatusChange notifications; absent for all other
+        /// OrderChangeType values.
+        /// </summary>
+        public string PreFulfillmentStatus { get; set; }
         public DateTime PurchaseDate { get; set; }
         public object DestinationPostalCode { get; set; }
         public string FulfillmentType { get; set; }

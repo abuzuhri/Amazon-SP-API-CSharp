@@ -38,6 +38,7 @@ namespace FikaAmazonAPI.AmazonSpApiSDK.Models.OrdersV20260101
         /// <param name="orderItems">The list of all order items included in this order. (required)</param>
         /// <param name="packages">Shipping packages created for this order, including tracking information. Note: Only available for merchant-fulfilled (FBM) orders.</param>
         /// <param name="payment">Payment information for the order.</param>
+        /// <param name="preFulfillment">Information about the pre-fulfillment status of an order in the Amazon Autos program. For orders outside of Amazon Autos, this object isn't returned.</param>
         public Order(string orderId,
                      List<OrderAliase> orderAliases,
                      DateTime createdTime,
@@ -51,7 +52,8 @@ namespace FikaAmazonAPI.AmazonSpApiSDK.Models.OrdersV20260101
                      OrderFulfillment fulfillment,
                      List<OrderItem> orderItems,
                      List<Package> packages,
-                     OrderPayment payment)
+                     OrderPayment payment,
+                     OrderPreFulfillment preFulfillment = null)
         {
 
             this.OrderId = orderId;
@@ -68,6 +70,7 @@ namespace FikaAmazonAPI.AmazonSpApiSDK.Models.OrdersV20260101
             this.Fulfillment = fulfillment;
             this.Packages = packages;
             this.Payment = payment;
+            this.PreFulfillment = preFulfillment;
         }
 
         /// <summary>
@@ -168,6 +171,13 @@ namespace FikaAmazonAPI.AmazonSpApiSDK.Models.OrdersV20260101
         [DataMember(Name = "payment", EmitDefaultValue = false)]
         public OrderPayment Payment { get; set; }
 
+        /// <summary>
+        /// Information about the pre-fulfillment status of an order in the Amazon Autos program. Before fulfillment begins, Amazon asks the seller to confirm whether they intend to fulfill the order, and the seller accepts or rejects the request. For orders outside of Amazon Autos, this object isn't returned.
+        /// </summary>
+        /// <value>Information about the pre-fulfillment status of an order in the Amazon Autos program. For orders outside of Amazon Autos, this object isn't returned.</value>
+        [DataMember(Name = "preFulfillment", EmitDefaultValue = false)]
+        public OrderPreFulfillment PreFulfillment { get; set; }
+
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -191,6 +201,7 @@ namespace FikaAmazonAPI.AmazonSpApiSDK.Models.OrdersV20260101
             sb.Append("  OrderItems: ").Append(OrderItems).Append("\n");
             sb.Append("  Packages: ").Append(Packages).Append("\n");
             sb.Append("  Payment: ").Append(Payment).Append("\n");
+            sb.Append("  PreFulfillment: ").Append(PreFulfillment).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -294,6 +305,11 @@ namespace FikaAmazonAPI.AmazonSpApiSDK.Models.OrdersV20260101
                     Payment == input.Payment ||
                     Payment != null &&
                     Payment.Equals(input.Payment)
+                ) &&
+                (
+                    PreFulfillment == input.PreFulfillment ||
+                    PreFulfillment != null &&
+                    PreFulfillment.Equals(input.PreFulfillment)
                 );
         }
 
@@ -334,6 +350,8 @@ namespace FikaAmazonAPI.AmazonSpApiSDK.Models.OrdersV20260101
                     hashCode = hashCode * 59 + Packages.GetHashCode();
                 if (Payment != null)
                     hashCode = hashCode * 59 + Payment.GetHashCode();
+                if (PreFulfillment != null)
+                    hashCode = hashCode * 59 + PreFulfillment.GetHashCode();
                 return hashCode;
             }
         }

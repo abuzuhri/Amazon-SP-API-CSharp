@@ -46,7 +46,7 @@ namespace FikaAmazonAPI.AmazonSpApiSDK.Models.FulfillmentOutbound
         /// <param name="SellerReturnItemId">An identifier assigned by the seller to the return item. (required).</param>
         /// <param name="SellerFulfillmentOrderItemId">The identifier assigned to the item by the seller when the fulfillment order was created. (required).</param>
         /// <param name="AmazonShipmentId">The identifier for the shipment that is associated with the return item. (required).</param>
-        /// <param name="SellerReturnReasonCode">The return reason code assigned to the return item by the seller. (required).</param>
+        /// <param name="SellerReturnReasonCode">The return reason code assigned to the return item by the seller.</param>
         /// <param name="ReturnComment">An optional comment about the return item..</param>
         /// <param name="AmazonReturnReasonCode">The return reason code that the Amazon fulfillment center assigned to the return item..</param>
         /// <param name="Status">Indicates if the return item has been processed by an Amazon fulfillment center. (required).</param>
@@ -83,15 +83,7 @@ namespace FikaAmazonAPI.AmazonSpApiSDK.Models.FulfillmentOutbound
             {
                 this.AmazonShipmentId = AmazonShipmentId;
             }
-            // to ensure "SellerReturnReasonCode" is required (not null)
-            if (SellerReturnReasonCode == null)
-            {
-                throw new InvalidDataException("SellerReturnReasonCode is a required property for ReturnItem and cannot be null");
-            }
-            else
-            {
-                this.SellerReturnReasonCode = SellerReturnReasonCode;
-            }
+            this.SellerReturnReasonCode = SellerReturnReasonCode;
             // to ensure "Status" is required (not null)
             if (Status == null)
             {

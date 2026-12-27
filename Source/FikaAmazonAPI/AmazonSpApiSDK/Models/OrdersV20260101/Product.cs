@@ -29,13 +29,19 @@ namespace FikaAmazonAPI.AmazonSpApiSDK.Models.OrdersV20260101
         /// <param name="price">Pricing information for the order item.</param>
         /// <param name="serialNumbers">Unique serial numbers for products that require individual tracking, typically provided for FBA orders.</param>
         /// <param name="customization">Information about any personalization, customization, or special modifications applied to this order item.</param>
+        /// <param name="harmonizedSystemCode">The tariff classification for the product offer when the order was placed (HS, HTS, or GTIP, depending on the marketplace).</param>
+        /// <param name="countryOfOrigin">The country in which the product was manufactured or produced, as an ISO 3166-1 alpha-2 country code.</param>
+        /// <param name="itemIdentifiers">Additional identifiers associated with this product.</param>
         public Product(string asin,
                        string title,
                        string sellerSku,
                        Condition condition,
                        Price price,
                        List<string> serialNumbers,
-                       OrderItemCustomization customization)
+                       OrderItemCustomization customization,
+                       string harmonizedSystemCode = null,
+                       string countryOfOrigin = null,
+                       List<ItemIdentifier> itemIdentifiers = null)
         {
             this.Asin = asin;
             this.Title = title;
@@ -44,6 +50,9 @@ namespace FikaAmazonAPI.AmazonSpApiSDK.Models.OrdersV20260101
             this.Price = price;
             this.SerialNumbers = serialNumbers;
             this.Customization = customization;
+            this.HarmonizedSystemCode = harmonizedSystemCode;
+            this.CountryOfOrigin = countryOfOrigin;
+            this.ItemIdentifiers = itemIdentifiers;
         }
 
 
@@ -97,6 +106,27 @@ namespace FikaAmazonAPI.AmazonSpApiSDK.Models.OrdersV20260101
         public OrderItemCustomization Customization { get; set; }
 
         /// <summary>
+        /// The tariff classification for the product offer when the order was placed, in the nomenclature the order's marketplace uses: the World Customs Organization's Harmonized System (HS) or a country-specific extension of it, such as the US Harmonized Tariff Schedule (HTS) or Turkiye's GTIP. For example, 8518210000.
+        /// </summary>
+        /// <value>The tariff classification for the product offer when the order was placed.</value>
+        [DataMember(Name = "harmonizedSystemCode", EmitDefaultValue = false)]
+        public string HarmonizedSystemCode { get; set; }
+
+        /// <summary>
+        /// The country in which the product was manufactured or produced, captured from the product offer when the order was placed. An ISO 3166-1 alpha-2 country code. For example, CN.
+        /// </summary>
+        /// <value>The country in which the product was manufactured or produced, as an ISO 3166-1 alpha-2 country code.</value>
+        [DataMember(Name = "countryOfOrigin", EmitDefaultValue = false)]
+        public string CountryOfOrigin { get; set; }
+
+        /// <summary>
+        /// Additional identifiers associated with this product.
+        /// </summary>
+        /// <value>Additional identifiers associated with this product.</value>
+        [DataMember(Name = "itemIdentifiers", EmitDefaultValue = false)]
+        public List<ItemIdentifier> ItemIdentifiers { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -111,6 +141,9 @@ namespace FikaAmazonAPI.AmazonSpApiSDK.Models.OrdersV20260101
             sb.Append("  Price: ").Append(Price).Append("\n");
             sb.Append("  SerialNumbers: ").Append(SerialNumbers).Append("\n");
             sb.Append("  Customization: ").Append(Customization).Append("\n");
+            sb.Append("  HarmonizedSystemCode: ").Append(HarmonizedSystemCode).Append("\n");
+            sb.Append("  CountryOfOrigin: ").Append(CountryOfOrigin).Append("\n");
+            sb.Append("  ItemIdentifiers: ").Append(ItemIdentifiers).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -179,6 +212,21 @@ namespace FikaAmazonAPI.AmazonSpApiSDK.Models.OrdersV20260101
                     this.Customization == input.Customization ||
                     (this.Customization != null &&
                     this.Customization.Equals(input.Customization))
+                ) &&
+                (
+                    this.HarmonizedSystemCode == input.HarmonizedSystemCode ||
+                    (this.HarmonizedSystemCode != null &&
+                    this.HarmonizedSystemCode.Equals(input.HarmonizedSystemCode))
+                ) &&
+                (
+                    this.CountryOfOrigin == input.CountryOfOrigin ||
+                    (this.CountryOfOrigin != null &&
+                    this.CountryOfOrigin.Equals(input.CountryOfOrigin))
+                ) &&
+                (
+                    this.ItemIdentifiers == input.ItemIdentifiers ||
+                    (this.ItemIdentifiers != null &&
+                    this.ItemIdentifiers.SequenceEqual(input.ItemIdentifiers))
                 );
         }
 
@@ -205,6 +253,12 @@ namespace FikaAmazonAPI.AmazonSpApiSDK.Models.OrdersV20260101
                     hashCode = hashCode * 59 + this.SerialNumbers.GetHashCode();
                 if (this.Customization != null)
                     hashCode = hashCode * 59 + this.Customization.GetHashCode();
+                if (this.HarmonizedSystemCode != null)
+                    hashCode = hashCode * 59 + this.HarmonizedSystemCode.GetHashCode();
+                if (this.CountryOfOrigin != null)
+                    hashCode = hashCode * 59 + this.CountryOfOrigin.GetHashCode();
+                if (this.ItemIdentifiers != null)
+                    hashCode = hashCode * 59 + this.ItemIdentifiers.GetHashCode();
 
                 return hashCode;
             }

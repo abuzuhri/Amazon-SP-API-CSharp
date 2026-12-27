@@ -3,6 +3,8 @@ using FikaAmazonAPI.AmazonSpApiSDK.Models.Token;
 using FikaAmazonAPI.AmazonSpApiSDK.Services;
 using FikaAmazonAPI.Parameter;
 using FikaAmazonAPI.Parameter.Order;
+using OrdersV20260101 = FikaAmazonAPI.AmazonSpApiSDK.Models.OrdersV20260101;
+using ParameterOrderV20260101 = FikaAmazonAPI.Parameter.Order.V20260101;
 using static FikaAmazonAPI.Utils.Constants;
 
 namespace FikaAmazonAPI.SampleCode
@@ -168,6 +170,50 @@ namespace FikaAmazonAPI.SampleCode
         public void GetOrderItemsBuyerInfo()
         {
             var ItemsBuyerInfo = amazonConnection.Orders.GetOrderItemsBuyerInfo("402-0467973-4229120");
+        }
+
+        /// <summary>
+        /// Orders API v2026-01-01: get one order, including the Amazon Autos fields
+        /// (preFulfillment on the order; tradeIns, paymentApplication and product
+        /// itemIdentifiers such as VIN/VRN/STOCK_NUMBER on each order item) when present.
+        /// </summary>
+        public void GetOrderV20260101()
+        {
+            var order = amazonConnection.OrdersV20260101.GetOrder(new ParameterOrderV20260101.ParameterGetOrder
+            {
+                OrderId = "902-1106328-1059050",
+                IncludedData = new List<OrdersV20260101.IncludedDataEnum>
+                {
+                    OrdersV20260101.IncludedDataEnum.BUYER,
+                    OrdersV20260101.IncludedDataEnum.FULFILLMENT,
+                    OrdersV20260101.IncludedDataEnum.PAYMENT
+                }
+            });
+
+            var preFulfillmentStatus = order?.PreFulfillment?.PreFulfillmentStatus;
+            foreach (var item in order?.OrderItems ?? new List<OrdersV20260101.OrderItem>())
+            {
+                var identifiers = item.Product?.ItemIdentifiers;
+                var tradeIns = item.TradeIns;
+                var paymentType = item.PaymentApplication?.PaymentPreferences?.PaymentType;
+            }
+        }
+
+        /// <summary>
+        /// Orders API v2026-01-01 cancelOrder: cancels the whole order (partial
+        /// cancellations are not supported). Returns true when Amazon accepts the
+        /// cancellation (HTTP 202).
+        /// </summary>
+        public void CancelOrderV20260101()
+        {
+            var cancelled = amazonConnection.OrdersV20260101.CancelOrder(new ParameterOrderV20260101.ParameterCancelOrder
+            {
+                OrderId = "902-1106328-1059050",
+                CancelOrderRequest = new OrdersV20260101.CancelOrderRequest
+                {
+                    CancelReasonCode = OrdersV20260101.CancelReasonCodeEnum.NO_INVENTORY
+                }
+            });
         }
     }
 }
