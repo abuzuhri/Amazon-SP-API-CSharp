@@ -1,9 +1,14 @@
 using FikaAmazonAPI.AmazonSpApiSDK.Models.Finances.Model;
 using FikaAmazonAPI.AmazonSpApiSDK.Models.FulfillmentOutbound;
+using FikaAmazonAPI.AmazonSpApiSDK.Models.OrdersV20260101;
+using FikaAmazonAPI.NotificationMessages;
+using FikaAmazonAPI.ReportGeneration;
 using FikaAmazonAPI.Utils;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
+using System.IO;
+using System.Text;
 
 namespace Tests
 {
@@ -54,6 +59,52 @@ namespace Tests
             Assert.That(context.Promotions[0].PromotionDetails.RedemptionCount, Is.EqualTo(2));
             Assert.That(context.AdjustmentId, Is.EqualTo("a1"));
             Assert.That(context.SellerOrderId, Is.EqualTo("123-1"));
+        }
+
+        [Test]
+        public void CancelOrderRequest_SerializesCancelReasonCode()
+        {
+            var request = new CancelOrderRequest(CancelReasonCodeEnum.NO_INVENTORY);
+
+            var json = JsonConvert.SerializeObject(request);
+
+            Assert.That(json, Does.Contain("\"cancelReasonCode\":\"NO_INVENTORY\""));
+        }
+
+        [Test]
+        public void ListingsItemSubmissionStatusChangedPayload_Deserializes()
+        {
+            var payload = JsonConvert.DeserializeObject<NotificationPayload>(
+                "{\"SellerId\":\"seller-1\",\"MarketplaceIds\":[\"ATVPDKIKX0DER\"]," +
+                "\"Sku\":\"sku-1\",\"SubmissionId\":\"sub-1\",\"SubmissionStatus\":\"COMPLETE\"}");
+
+            Assert.That(payload.SellerId, Is.EqualTo("seller-1"));
+            Assert.That(payload.MarketplaceIds, Is.EqualTo(new[] { "ATVPDKIKX0DER" }));
+            Assert.That(payload.Sku, Is.EqualTo("sku-1"));
+            Assert.That(payload.SubmissionId, Is.EqualTo("sub-1"));
+            Assert.That(payload.SubmissionStatus, Is.EqualTo("COMPLETE"));
+        }
+
+        [Test]
+        public void OrderInvoicingReport_RecipientCompanyName_ParsesPresentAndAbsent()
+        {
+            var withColumn = ParseOrderInvoicingReport(
+                "order-id\trecipient-name\trecipient-company-name\n" +
+                "123-1\tJane Buyer\tAcme GmbH\n");
+            var withoutColumn = ParseOrderInvoicingReport(
+                "order-id\trecipient-name\n" +
+                "123-2\tJane Buyer\n");
+
+            Assert.That(withColumn.Data[0].RecipientCompanyName, Is.EqualTo("Acme GmbH"));
+            Assert.That(withoutColumn.Data[0].RecipientCompanyName, Is.Null);
+        }
+
+        private static OrderInvoicingReport ParseOrderInvoicingReport(string tsv)
+        {
+            using (var stream = new MemoryStream(Encoding.UTF8.GetBytes(tsv)))
+            {
+                return new OrderInvoicingReport(stream, "ref-1");
+            }
         }
 
         [Test]
