@@ -52,6 +52,7 @@ namespace FikaAmazonAPI.ReportGeneration
         public decimal? ShippingTax { get; set; }
         public string ShipServiceLevel { get; set; }
         public string RecipientName { get; set; }
+        public string RecipientCompanyName { get; set; }
         public string ShipAddress1 { get; set; }
         public string ShipAddress2 { get; set; }
         public string ShipAddress3 { get; set; }
@@ -100,6 +101,7 @@ namespace FikaAmazonAPI.ReportGeneration
             row.ShippingTax = rowData.GetDecimal("shipping-tax");
             row.ShipServiceLevel = rowData.GetString("ship-service-level");
             row.RecipientName = rowData.GetString("recipient-name");
+            row.RecipientCompanyName = rowData.GetString("recipient-company-name");
             row.ShipAddress1 = rowData.GetString("ship-address-1");
             row.ShipAddress2 = rowData.GetString("ship-address-2");
             row.ShipAddress3 = rowData.GetString("ship-address-3");

@@ -64,7 +64,10 @@ namespace FikaAmazonAPI.AmazonSpApiSDK.Models.ListingsItems
         /// <param name="offerType">Type of offer for the listings item. (required).</param>
         /// <param name="price">Purchase price of the listings item (required).</param>
         /// <param name="points">points.</param>
-        public ItemOfferByMarketplace(string marketplaceId = default(string), OfferTypeEnum offerType = default(OfferTypeEnum), Money price = default(Money), Points points = default(Points), Audience audience = default(Audience))
+        /// <param name="audience">Buyer segment or program this offer is applicable to.</param>
+        /// <param name="replenishmentDiscount">The seller-funded discount configured on this offer for the Subscribe &amp; Save program. Returned only for offers that have a configured Subscribe &amp; Save discount.</param>
+        /// <param name="quantityDiscountPlan">The quantity discount plan applicable to this offer. A quantity discount plan defines discounts based on the purchase quantity, offered either as fixed prices or as percentage discounts across quantity tiers. Returned only when the offer has an active quantity discount schedule.</param>
+        public ItemOfferByMarketplace(string marketplaceId = default(string), OfferTypeEnum offerType = default(OfferTypeEnum), Money price = default(Money), Points points = default(Points), Audience audience = default(Audience), ReplenishmentDiscount replenishmentDiscount = default(ReplenishmentDiscount), QuantityDiscountPlan quantityDiscountPlan = default(QuantityDiscountPlan))
         {
             // to ensure "marketplaceId" is required (not null)
             if (marketplaceId == null)
@@ -95,6 +98,8 @@ namespace FikaAmazonAPI.AmazonSpApiSDK.Models.ListingsItems
             }
             this.Points = points;
             this.Audience = audience;
+            this.ReplenishmentDiscount = replenishmentDiscount;
+            this.QuantityDiscountPlan = quantityDiscountPlan;
         }
         
         /// <summary>
@@ -125,6 +130,20 @@ namespace FikaAmazonAPI.AmazonSpApiSDK.Models.ListingsItems
         public Audience Audience { get; set; }
 
         /// <summary>
+        /// The seller-funded discount configured on this offer for the Subscribe &amp; Save program. Returned only for offers that have a configured Subscribe &amp; Save discount.
+        /// </summary>
+        /// <value>The seller-funded discount configured on this offer for the Subscribe &amp; Save program. Returned only for offers that have a configured Subscribe &amp; Save discount.</value>
+        [DataMember(Name="replenishmentDiscount", EmitDefaultValue=false)]
+        public ReplenishmentDiscount ReplenishmentDiscount { get; set; }
+
+        /// <summary>
+        /// The quantity discount plan applicable to this offer. A quantity discount plan defines discounts based on the purchase quantity, offered either as fixed prices or as percentage discounts across quantity tiers. Returned only when the offer has an active quantity discount schedule.
+        /// </summary>
+        /// <value>The quantity discount plan applicable to this offer. A quantity discount plan defines discounts based on the purchase quantity, offered either as fixed prices or as percentage discounts across quantity tiers. Returned only when the offer has an active quantity discount schedule.</value>
+        [DataMember(Name="quantityDiscountPlan", EmitDefaultValue=false)]
+        public QuantityDiscountPlan QuantityDiscountPlan { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -137,6 +156,8 @@ namespace FikaAmazonAPI.AmazonSpApiSDK.Models.ListingsItems
             sb.Append("  Price: ").Append(Price).Append("\n");
             sb.Append("  Points: ").Append(Points).Append("\n");
             sb.Append("  Audience: ").Append(Audience).Append("\n");
+            sb.Append("  ReplenishmentDiscount: ").Append(ReplenishmentDiscount).Append("\n");
+            sb.Append("  QuantityDiscountPlan: ").Append(QuantityDiscountPlan).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -195,6 +216,16 @@ namespace FikaAmazonAPI.AmazonSpApiSDK.Models.ListingsItems
                     this.Audience == input.Audience ||
                     (this.Audience != null &&
                     this.Audience.Equals(input.Audience))
+                ) &&
+                (
+                    this.ReplenishmentDiscount == input.ReplenishmentDiscount ||
+                    (this.ReplenishmentDiscount != null &&
+                    this.ReplenishmentDiscount.Equals(input.ReplenishmentDiscount))
+                ) &&
+                (
+                    this.QuantityDiscountPlan == input.QuantityDiscountPlan ||
+                    (this.QuantityDiscountPlan != null &&
+                    this.QuantityDiscountPlan.Equals(input.QuantityDiscountPlan))
                 );
         }
 
@@ -217,6 +248,10 @@ namespace FikaAmazonAPI.AmazonSpApiSDK.Models.ListingsItems
                     hashCode = hashCode * 59 + this.Points.GetHashCode();
                 if (this.Audience != null)
                     hashCode = hashCode * 59 + this.Audience.GetHashCode();
+                if (this.ReplenishmentDiscount != null)
+                    hashCode = hashCode * 59 + this.ReplenishmentDiscount.GetHashCode();
+                if (this.QuantityDiscountPlan != null)
+                    hashCode = hashCode * 59 + this.QuantityDiscountPlan.GetHashCode();
                 return hashCode;
             }
         }

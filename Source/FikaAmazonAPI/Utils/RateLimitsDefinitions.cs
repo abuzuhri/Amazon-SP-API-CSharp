@@ -26,6 +26,7 @@ namespace FikaAmazonAPI.Utils
               { RateLimitType.Order_ShipmentConfirmation,                 new RateLimits(2M, 10) },
               { RateLimitType.OrderV20260101_SearchOrders,                new RateLimits(0.0056M, 20) },
               { RateLimitType.OrderV20260101_GetOrder,                    new RateLimits(0.5M, 30) },
+              { RateLimitType.OrderV20260101_CancelOrder,                 new RateLimits(1M, 5) },
 
               { RateLimitType.Report_GetReports,                          new RateLimits(0.0222M, 10) },
               { RateLimitType.Report_GetReport,                           new RateLimits(2.0M, 15) },

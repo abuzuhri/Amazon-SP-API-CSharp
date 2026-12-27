@@ -85,5 +85,23 @@ namespace FikaAmazonAPI.Services
         }
 
         #endregion
+
+        #region CancelOrder
+
+        /// <summary>
+        /// Cancels the order you specify. Partial cancellations are not supported.
+        /// Returns true when Amazon accepts the cancellation (HTTP 202); errors are thrown as Amazon*Exception.
+        /// </summary>
+        public bool CancelOrder(ParameterCancelOrder parameter) =>
+            Task.Run(() => CancelOrderAsync(parameter)).ConfigureAwait(false).GetAwaiter().GetResult();
+
+        public async Task<bool> CancelOrderAsync(ParameterCancelOrder parameterCancelOrder, CancellationToken cancellationToken = default)
+        {
+            await CreateAuthorizedRequestAsync(OrdersApiUrls.CancelOrderV20260101(parameterCancelOrder.OrderId), RestSharp.Method.Put, postJsonObj: parameterCancelOrder.CancelOrderRequest, cancellationToken: cancellationToken);
+            await ExecuteRequestAsync<object>(RateLimitType.OrderV20260101_CancelOrder, cancellationToken);
+            return true;
+        }
+
+        #endregion
     }
 }

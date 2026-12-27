@@ -25,6 +25,53 @@ namespace FikaAmazonAPI.SampleCode
             var data = amazonConnection.Notification.GetSubscription(NotificationType.ANY_OFFER_CHANGED);
         }
 
+        public void CreateListingsItemSubmissionStatusChangedSubscription()
+        {
+            // Delivered when the submission status of a listings item changes.
+            // Payload fields (flat on NotificationPayload): SellerId, MarketplaceIds,
+            // Sku, SubmissionId, SubmissionStatus (COMPLETE or FAILED).
+            var result = amazonConnection.Notification.CreateSubscription(
+                new ParameterCreateSubscription()
+                {
+                    destinationId = "xxxxxxxxxxxxxxx", // take this from CreateDestination or GetDestinations response
+                    notificationType = NotificationType.LISTINGS_ITEM_SUBMISSION_STATUS_CHANGED,
+                    payloadVersion = "1.0"
+                });
+        }
+
+        public void CreateListingsItemIssuesChangeSubscription()
+        {
+            // Payload version 2023-12-13. Payload fields (flat on NotificationPayload):
+            // SellerId, MarketplaceId, Asin, Sku, Severities, EnforcementActions,
+            // Issues, Locale, IssuesCoverage (COMPLETE or PARTIAL), TotalIssueCount,
+            // IncludedIssueCount.
+            var result = amazonConnection.Notification.CreateSubscription(
+                new ParameterCreateSubscription()
+                {
+                    destinationId = "xxxxxxxxxxxxxxx", // take this from CreateDestination or GetDestinations response
+                    notificationType = NotificationType.LISTINGS_ITEM_ISSUES_CHANGE,
+                    payloadVersion = "2023-12-13"
+                });
+        }
+
+        public void TrackingIdentifierFilterExample()
+        {
+            // Shipment-tracking subscriptions can be filtered to one tracking
+            // identifier. Set exactly one identifier field; ProNumber is the PRO
+            // number assigned by the freight carrier.
+            var processingDirective = new AmazonSpApiSDK.Models.Notifications.ProcessingDirective
+            {
+                EventFilter = new AmazonSpApiSDK.Models.Notifications.EventFilter
+                {
+                    EventFilterType = "SHIPMENT_TRACKING_MILESTONE_CHANGED",
+                    TrackingIdentifier = new AmazonSpApiSDK.Models.Notifications.TrackingIdentifier
+                    {
+                        ProNumber = "123456789"
+                    }
+                }
+            };
+        }
+
         public void GetDestinations()
         {
             var data = amazonConnection.Notification.GetDestinations();
@@ -114,7 +161,9 @@ namespace FikaAmazonAPI.SampleCode
             //       (useful for high-volume catalogs to reduce notification flood)
             //
             // (B) ORDER_CHANGE — supports:
-            //     - OrderChangeTypes: "BuyerRequestedChange", "OrderStatusChange"
+            //     - OrderChangeTypes: "BuyerRequestedChange", "DeliveryTipChange",
+            //       "OrderStatusChange", "PreFulfillmentStatusChange" (Amazon Autos;
+            //       Summary.PreFulfillmentStatus is set on those notifications)
             //       (useful when you only need cancellation requests, not every status update)
             //     - AggregationTimePeriod: FiveMinutes or TenMinutes
             //     - NOTE: MarketplaceIds is NOT supported for ORDER_CHANGE

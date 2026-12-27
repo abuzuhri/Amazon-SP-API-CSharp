@@ -21,6 +21,7 @@
         Order_ShipmentConfirmation,
         OrderV20260101_SearchOrders,
         OrderV20260101_GetOrder,
+        OrderV20260101_CancelOrder,
 
         Report_GetReports,
         Report_GetReport,

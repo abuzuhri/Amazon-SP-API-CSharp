@@ -78,6 +78,7 @@ namespace FikaAmazonAPI.ReportGeneration
         public string PriceDesignation { get; set; }
         public string PurchaseOrderNumber { get; set; }
         public string RecipientName { get; set; }
+        public string RecipientCompanyName { get; set; }
         public string ShipServiceLevel { get; set; }
         public string FulfilledBy { get; set; }
         public string ShipAddress1 { get; set; }
@@ -179,6 +180,7 @@ namespace FikaAmazonAPI.ReportGeneration
             row.PriceDesignation = rowData.GetString("price-designation");
             row.PurchaseOrderNumber = rowData.GetString("purchase-order-number");
             row.RecipientName = rowData.GetString("recipient-name");
+            row.RecipientCompanyName = rowData.GetString("recipient-company-name");
             row.ShipServiceLevel = rowData.GetString("ship-service-level");
             row.FulfilledBy = rowData.GetString("fulfilled-by");
             row.ShipAddress1 = rowData.GetString("ship-address-1");

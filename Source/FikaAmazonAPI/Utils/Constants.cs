@@ -136,7 +136,8 @@ namespace FikaAmazonAPI.Utils
             POST_EASYSHIP_DOCUMENTS,
 
 
-            UPLOAD_VAT_INVOICE
+            UPLOAD_VAT_INVOICE,
+            GOOGLE_PRODUCT_DATA_FEED
 
 
 
@@ -168,6 +169,7 @@ namespace FikaAmazonAPI.Utils
             LISTINGS_ITEM_STATUS_CHANGE,
             LISTINGS_ITEM_ISSUES_CHANGE,
             LISTINGS_ITEM_MFN_QUANTITY_CHANGE,
+            LISTINGS_ITEM_SUBMISSION_STATUS_CHANGED,
             DETAIL_PAGE_TRAFFIC_EVENT,
             MFN_ORDER_STATUS_CHANGE,
             B2B_ANY_OFFER_CHANGED,

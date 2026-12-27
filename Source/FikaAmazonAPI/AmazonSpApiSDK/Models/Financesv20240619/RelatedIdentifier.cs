@@ -104,7 +104,19 @@ namespace FikaAmazonAPI.AmazonSpApiSDK.Models.Finances.Model
             /// Enum OBFUSCATEDSHIPMENTID for value: OBFUSCATED_SHIPMENT_ID
             /// </summary>
             [EnumMember(Value = "OBFUSCATED_SHIPMENT_ID")]
-            OBFUSCATEDSHIPMENTID = 13
+            OBFUSCATEDSHIPMENTID = 13,
+
+            /// <summary>
+            /// Enum ADJUSTMENTEVENTID for value: ADJUSTMENT_EVENT_ID
+            /// </summary>
+            [EnumMember(Value = "ADJUSTMENT_EVENT_ID")]
+            ADJUSTMENTEVENTID = 14,
+
+            /// <summary>
+            /// Enum SELLERREMOVALORDERID for value: SELLER_REMOVAL_ORDER_ID
+            /// </summary>
+            [EnumMember(Value = "SELLER_REMOVAL_ORDER_ID")]
+            SELLERREMOVALORDERID = 15
         }
 
         /// <summary>
