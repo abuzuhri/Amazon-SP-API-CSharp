@@ -3,6 +3,9 @@ using FikaAmazonAPI.AmazonSpApiSDK.Models.FulfillmentOutbound;
 using FikaAmazonAPI.AmazonSpApiSDK.Models.OrdersV20260101;
 using FikaAmazonAPI.NotificationMessages;
 using FikaAmazonAPI.ReportGeneration;
+using FikaAmazonAPI.Services;
+using System.Linq;
+using System.Reflection;
 using FikaAmazonAPI.Utils;
 using Newtonsoft.Json;
 using System;
@@ -97,6 +100,47 @@ namespace Tests
 
             Assert.That(withColumn.Data[0].RecipientCompanyName, Is.EqualTo("Acme GmbH"));
             Assert.That(withoutColumn.Data[0].RecipientCompanyName, Is.Null);
+        }
+
+
+        [Test]
+        public void OrdersV0Reads_AreObsolete_KeptV0OperationsAreNot()
+        {
+            // Amazon removes the six Orders v0 read operations on 2027-03-27.
+            string[] deprecated =
+            {
+                "GetOrders", "GetOrdersAsync", "GetGetOrdersByNextToken", "GetGetOrdersByNextTokenAsync",
+                "GetOrdersList", "GetOrdersListAsync", "GetOrder", "GetOrderAsync",
+                "GetOrderItems", "GetOrderItemsAsync", "GetOrderItemsNextToken", "GetOrderItemsNextTokenAsync",
+                "GetOrderBuyerInfo", "GetOrderBuyerInfoAsync", "GetOrderItemsBuyerInfo", "GetOrderItemsBuyerInfoAsync",
+                "GetOrderAddress", "GetOrderAddressAsync"
+            };
+            string[] kept =
+            {
+                "ConfirmShipment", "ConfirmShipmentAsync", "UpdateShipmentStatus", "UpdateShipmentStatusAsync",
+                "GetOrderRegulatedInfo", "GetOrderRegulatedInfoAsync",
+                "UpdateVerificationStatus", "UpdateVerificationStatusAsync"
+            };
+
+            var methods = typeof(OrderService).GetMethods(BindingFlags.Public | BindingFlags.Instance);
+            foreach (var name in deprecated)
+            {
+                var overloads = methods.Where(m => m.Name == name).ToList();
+                Assert.That(overloads, Is.Not.Empty, name);
+                foreach (var method in overloads)
+                {
+                    var attr = method.GetCustomAttribute<ObsoleteAttribute>();
+                    Assert.That(attr, Is.Not.Null, name);
+                    Assert.That(attr.IsError, Is.False, name);
+                    Assert.That(attr.Message, Does.Contain("2027-03-27"), name);
+                    Assert.That(attr.Message, Does.Contain("OrdersV20260101"), name);
+                }
+            }
+            foreach (var name in kept)
+            {
+                foreach (var method in methods.Where(m => m.Name == name))
+                    Assert.That(method.GetCustomAttribute<ObsoleteAttribute>(), Is.Null, name);
+            }
         }
 
         private static OrderInvoicingReport ParseOrderInvoicingReport(string tsv)

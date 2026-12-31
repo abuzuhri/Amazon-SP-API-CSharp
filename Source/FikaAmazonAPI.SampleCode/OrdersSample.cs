@@ -7,6 +7,7 @@ using OrdersV20260101 = FikaAmazonAPI.AmazonSpApiSDK.Models.OrdersV20260101;
 using ParameterOrderV20260101 = FikaAmazonAPI.Parameter.Order.V20260101;
 using static FikaAmazonAPI.Utils.Constants;
 
+#pragma warning disable CS0618 // Legacy v0 samples below; prefer the V20260101 samples. v0 reads are removed 2027-03-27.
 namespace FikaAmazonAPI.SampleCode
 {
     public class OrdersSample
@@ -197,6 +198,58 @@ namespace FikaAmazonAPI.SampleCode
                 var tradeIns = item.TradeIns;
                 var paymentType = item.PaymentApplication?.PaymentPreferences?.PaymentType;
             }
+        }
+
+
+        /// <summary>
+        /// Orders API v2026-01-01 searchOrders: replacement for v0 getOrders
+        /// (removed 2027-03-27). Pagination uses PaginationToken; buyer/recipient
+        /// data comes via IncludedData, with no Restricted Data Token.
+        /// </summary>
+        public void SearchOrdersV20260101()
+        {
+            var orders = amazonConnection.OrdersV20260101.SearchOrders(new ParameterOrderV20260101.ParameterSearchOrders
+            {
+                CreatedAfter = DateTime.UtcNow.AddDays(-7),
+                FulfillmentStatuses = new List<OrdersV20260101.FulfillmentStatusEnum>
+                {
+                    OrdersV20260101.FulfillmentStatusEnum.SHIPPED
+                },
+                IncludedData = new List<OrdersV20260101.IncludedDataEnum>
+                {
+                    OrdersV20260101.IncludedDataEnum.BUYER,
+                    OrdersV20260101.IncludedDataEnum.RECIPIENT
+                }
+            });
+
+            foreach (var order in orders)
+            {
+                var buyer = order.Buyer;
+                var recipient = order.Recipient;
+                var items = order.OrderItems;
+            }
+        }
+
+        /// <summary>
+        /// Replacement for v0 getOrderBuyerInfo / getOrderAddress /
+        /// getOrderItems / getOrderItemsBuyerInfo (removed 2027-03-27):
+        /// one v2026-01-01 getOrder with BUYER + RECIPIENT; items included.
+        /// </summary>
+        public void GetOrderBuyerRecipientItemsV20260101()
+        {
+            var order = amazonConnection.OrdersV20260101.GetOrder(new ParameterOrderV20260101.ParameterGetOrder
+            {
+                OrderId = "402-0467973-4229120",
+                IncludedData = new List<OrdersV20260101.IncludedDataEnum>
+                {
+                    OrdersV20260101.IncludedDataEnum.BUYER,
+                    OrdersV20260101.IncludedDataEnum.RECIPIENT
+                }
+            });
+
+            var buyer = order?.Buyer;
+            var recipient = order?.Recipient;
+            var items = order?.OrderItems;
         }
 
         /// <summary>
