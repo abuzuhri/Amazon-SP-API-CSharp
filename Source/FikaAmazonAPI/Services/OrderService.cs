@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 
+#pragma warning disable CS0618 // Internal calls between the obsolete v0 read wrappers below.
 namespace FikaAmazonAPI.Services
 {
     public class OrderService : RequestService
@@ -19,8 +20,10 @@ namespace FikaAmazonAPI.Services
 
         #region GetOrders
 
+        [Obsolete("Orders API v0 read operation removed by Amazon on 2027-03-27. Use OrdersV20260101.SearchOrders (ParameterSearchOrders) instead.")]
         public OrderList GetOrders(ParameterOrderList searchOrderList) =>
             Task.Run(() => GetOrdersAsync(searchOrderList)).ConfigureAwait(false).GetAwaiter().GetResult();
+        [Obsolete("Orders API v0 read operation removed by Amazon on 2027-03-27. Use OrdersV20260101.SearchOrders (ParameterSearchOrders) instead.")]
         public async Task<OrderList> GetOrdersAsync(ParameterOrderList searchOrderList, CancellationToken cancellationToken = default)
         {
 
@@ -81,8 +84,10 @@ namespace FikaAmazonAPI.Services
             return orderList;
         }
 
+        [Obsolete("Orders API v0 read operation removed by Amazon on 2027-03-27. Use OrdersV20260101.SearchOrders/SearchOrdersByNextToken with PaginationToken instead.")]
         public OrdersList GetGetOrdersByNextToken(string nextToken, ParameterOrderList searchOrderList) =>
             Task.Run(() => GetGetOrdersByNextTokenAsync(nextToken, searchOrderList)).ConfigureAwait(false).GetAwaiter().GetResult();
+        [Obsolete("Orders API v0 read operation removed by Amazon on 2027-03-27. Use OrdersV20260101.SearchOrders/SearchOrdersByNextToken with PaginationToken instead.")]
         public async Task<OrdersList> GetGetOrdersByNextTokenAsync(string nextToken, ParameterOrderList searchOrderList, CancellationToken cancellationToken = default)
         {
             List<KeyValuePair<string, string>> queryParameters = new List<KeyValuePair<string, string>>();
@@ -98,6 +103,7 @@ namespace FikaAmazonAPI.Services
         #region GetOrders
 
 
+        [Obsolete("Orders API v0 read operation removed by Amazon on 2027-03-27. Use OrdersV20260101.SearchOrders (ParameterSearchOrders) instead.")]
         public async Task<OrderList> GetOrdersAsync(ParameterOrderList searchOrderList)
         {
             var orderList = new OrderList();
@@ -138,6 +144,7 @@ namespace FikaAmazonAPI.Services
             return orderList;
         }
 
+        [Obsolete("Orders API v0 read operation removed by Amazon on 2027-03-27. Use OrdersV20260101.SearchOrders/SearchOrdersByNextToken with PaginationToken instead.")]
         public async Task<OrdersList> GetGetOrdersByNextTokenAsync(string nextToken, ParameterOrderList searchOrderList)
         {
             var parameterOrderList = new ParameterOrderList
@@ -157,8 +164,10 @@ namespace FikaAmazonAPI.Services
             return response.Payload;
         }
 
+        [Obsolete("Orders API v0 read operation removed by Amazon on 2027-03-27. Use OrdersV20260101.SearchOrders (ParameterSearchOrders) instead.")]
         public OrdersList GetOrdersList(ParameterOrderList searchOrderList) =>
             Task.Run(() => GetOrdersListAsync(searchOrderList)).ConfigureAwait(false).GetAwaiter().GetResult();
+        [Obsolete("Orders API v0 read operation removed by Amazon on 2027-03-27. Use OrdersV20260101.SearchOrders (ParameterSearchOrders) instead.")]
         public async Task<OrdersList> GetOrdersListAsync(ParameterOrderList searchOrderList)
         {
             if (searchOrderList.MarketplaceIds == null || searchOrderList.MarketplaceIds.Count == 0)
@@ -174,8 +183,10 @@ namespace FikaAmazonAPI.Services
         }
 
         #endregion
+        [Obsolete("Orders API v0 read operation removed by Amazon on 2027-03-27. Use OrdersV20260101.GetOrder (Parameter.Order.V20260101.ParameterGetOrder) instead.")]
         public Order GetOrder(ParameterGetOrder parameter) =>
             Task.Run(() => GetOrderAsync(parameter)).ConfigureAwait(false).GetAwaiter().GetResult();
+        [Obsolete("Orders API v0 read operation removed by Amazon on 2027-03-27. Use OrdersV20260101.GetOrder (Parameter.Order.V20260101.ParameterGetOrder) instead.")]
         public async Task<Order> GetOrderAsync(ParameterGetOrder parameter, CancellationToken cancellationToken = default)
         {
             if (parameter.IsNeedRestrictedDataToken && parameter.RestrictedDataTokenRequest == null)
@@ -199,8 +210,10 @@ namespace FikaAmazonAPI.Services
                 return response.Payload;
             else return null;
         }
+        [Obsolete("Orders API v0 read operation removed by Amazon on 2027-03-27. Use OrdersV20260101.GetOrder instead; order items are included in the response (Order.OrderItems).")]
         public OrderItemList GetOrderItems(string orderId, IParameterBasedPII? parameterBasedPII = null) =>
             Task.Run(() => GetOrderItemsAsync(orderId, parameterBasedPII)).ConfigureAwait(false).GetAwaiter().GetResult();
+        [Obsolete("Orders API v0 read operation removed by Amazon on 2027-03-27. Use OrdersV20260101.GetOrder instead; order items are included in the response (Order.OrderItems).")]
         public async Task<OrderItemList> GetOrderItemsAsync(string orderId, IParameterBasedPII? ParameterBasedPII = null, CancellationToken cancellationToken = default)
         {
             var orderItemList = new OrderItemList();
@@ -234,8 +247,10 @@ namespace FikaAmazonAPI.Services
             return orderItemList;
         }
 
+        [Obsolete("Orders API v0 read operation removed by Amazon on 2027-03-27. Use OrdersV20260101.GetOrder instead; order items are included in the response (Order.OrderItems).")]
         public OrderItemsList GetOrderItemsNextToken(string orderId, string nextToken) =>
             Task.Run(() => GetOrderItemsNextTokenAsync(orderId, nextToken)).ConfigureAwait(false).GetAwaiter().GetResult();
+        [Obsolete("Orders API v0 read operation removed by Amazon on 2027-03-27. Use OrdersV20260101.GetOrder instead; order items are included in the response (Order.OrderItems).")]
         public async Task<OrderItemsList> GetOrderItemsNextTokenAsync(string orderId, string nextToken, CancellationToken cancellationToken = default)
         {
             List<KeyValuePair<string, string>> queryParameters = new List<KeyValuePair<string, string>>();
@@ -247,8 +262,10 @@ namespace FikaAmazonAPI.Services
             return response.Payload;
         }
 
+        [Obsolete("Orders API v0 read operation removed by Amazon on 2027-03-27. Use OrdersV20260101.GetOrder with IncludedData BUYER instead (Order.Buyer; no Restricted Data Token).")]
         public OrderBuyerInfo GetOrderBuyerInfo(string orderId, List<KeyValuePair<string, string>>? queryParameters = null) =>
             Task.Run(() => GetOrderBuyerInfoAsync(orderId, queryParameters)).ConfigureAwait(false).GetAwaiter().GetResult();
+        [Obsolete("Orders API v0 read operation removed by Amazon on 2027-03-27. Use OrdersV20260101.GetOrder with IncludedData BUYER instead (Order.Buyer; no Restricted Data Token).")]
         public async Task<OrderBuyerInfo> GetOrderBuyerInfoAsync(string orderId, List<KeyValuePair<string, string>>? queryParameters = null, CancellationToken cancellationToken = default)
         {
             await CreateAuthorizedRequestAsync(OrdersApiUrls.OrderBuyerInfo(orderId), RestSharp.Method.Get, queryParameters, cancellationToken: cancellationToken);
@@ -256,8 +273,10 @@ namespace FikaAmazonAPI.Services
             return response.Payload;
         }
 
+        [Obsolete("Orders API v0 read operation removed by Amazon on 2027-03-27. Use OrdersV20260101.GetOrder with IncludedData BUYER instead (Order.Buyer and Order.OrderItems; no Restricted Data Token).")]
         public OrderItemsBuyerInfoList GetOrderItemsBuyerInfo(string orderId) =>
             Task.Run(() => GetOrderItemsBuyerInfoAsync(orderId)).ConfigureAwait(false).GetAwaiter().GetResult();
+        [Obsolete("Orders API v0 read operation removed by Amazon on 2027-03-27. Use OrdersV20260101.GetOrder with IncludedData BUYER instead (Order.Buyer and Order.OrderItems; no Restricted Data Token).")]
         public async Task<OrderItemsBuyerInfoList> GetOrderItemsBuyerInfoAsync(string orderId, CancellationToken cancellationToken = default)
         {
             await CreateAuthorizedRequestAsync(OrdersApiUrls.OrderItemsBuyerInfo(orderId), RestSharp.Method.Get, cancellationToken: cancellationToken);
@@ -265,8 +284,10 @@ namespace FikaAmazonAPI.Services
             return response.Payload;
         }
 
+        [Obsolete("Orders API v0 read operation removed by Amazon on 2027-03-27. Use OrdersV20260101.GetOrder with IncludedData RECIPIENT instead (Order.Recipient; no Restricted Data Token).")]
         public OrderAddress GetOrderAddress(string orderId) =>
             Task.Run(() => GetOrderAddressAsync(orderId)).ConfigureAwait(false).GetAwaiter().GetResult();
+        [Obsolete("Orders API v0 read operation removed by Amazon on 2027-03-27. Use OrdersV20260101.GetOrder with IncludedData RECIPIENT instead (Order.Recipient; no Restricted Data Token).")]
         public async Task<OrderAddress> GetOrderAddressAsync(string orderId, CancellationToken cancellationToken = default)
         {
             await CreateAuthorizedRequestAsync(OrdersApiUrls.OrderShipmentInfo(orderId), RestSharp.Method.Get, cancellationToken: cancellationToken);
